@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}VillageVoice AI | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">RURAL COMMUNITY SUPPORT PLATFORM</span>
+    <h1>Your village.<br><span>Your voice.</span></h1>
+    <p>Report local problems, follow their progress, and help build a cleaner, safer community.</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ url_for('report') }}">Report a Problem</a>
+      <a class="btn light" href="{{ url_for('track') }}">Track Complaint</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-label="Village illustration">
+    <div class="sun"></div><div class="hill hill-one"></div><div class="hill hill-two"></div>
+    <div class="house"><div class="roof"></div><div class="home-body"><div class="door"></div><div class="window"></div></div></div>
+    <div class="tree tree-one"></div><div class="tree tree-two"></div>
+    <div class="art-label">Better villages<br><b>start with a voice.</b></div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-heading"><span class="eyebrow">HOW IT WORKS</span><h2>Simple steps. Real impact.</h2></div>
+  <div class="cards">
+    <article class="feature"><div class="feature-icon">01</div><h3>Report</h3><p>Share a village issue with its category and a short description.</p></article>
+    <article class="feature"><div class="feature-icon">02</div><h3>Prioritize</h3><p>A demo rule-based assistant suggests a priority for the submitted issue.</p></article>
+    <article class="feature"><div class="feature-icon">03</div><h3>Track</h3><p>Use your complaint ID to check the latest status update.</p></article>
+  </div>
+</section>
+<section class="banner"><div><span class="eyebrow">COMMUNITY FIRST</span><h2>Every concern deserves to be heard.</h2></div><a class="btn white" href="{{ url_for('report') }}">Get Started</a></section>
+{% endblock %}

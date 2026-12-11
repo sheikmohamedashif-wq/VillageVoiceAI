@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Admin | VillageVoice AI{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">DEMO ADMIN PANEL</span><h1>Complaint Dashboard</h1><p>Review reports and update their progress.</p></section>
+<div class="stats">
+  <div class="stat"><span>Total complaints</span><strong>{{ total }}</strong></div>
+  <div class="stat"><span>Pending</span><strong>{{ pending }}</strong></div>
+  <div class="stat"><span>Resolved</span><strong>{{ resolved }}</strong></div>
+</div>
+<section class="table-card">
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Village</th><th>Category</th><th>Priority</th><th>Status</th><th>Update</th></tr></thead>
+  <tbody>{% for c in complaints %}<tr>
+    <td>#{{ c.id }}</td><td>{{ c.name }}</td><td>{{ c.village }}</td><td>{{ c.category }}</td>
+    <td><span class="priority {{ c.priority|lower }}">{{ c.priority }}</span></td><td>{{ c.status }}</td>
+    <td><form class="inline-form" method="post" action="{{ url_for('update_status', complaint_id=c.id) }}">
+      <select name="status" aria-label="New status"><option {% if c.status=='Pending' %}selected{% endif %}>Pending</option><option {% if c.status=='In Progress' %}selected{% endif %}>In Progress</option><option {% if c.status=='Resolved' %}selected{% endif %}>Resolved</option></select><button class="small-btn">Save</button>
+    </form></td>
+  </tr>{% else %}<tr><td colspan="7" class="empty">No complaints yet. Submit a test complaint first.</td></tr>{% endfor %}</tbody></table></div>
+</section>
+<p class="hint">Prototype note: this admin page has no login protection. Use only for a local classroom demonstration, not for real public deployment.</p>
+{% endblock %}

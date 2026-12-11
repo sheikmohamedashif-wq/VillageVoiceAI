@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Submitted | VillageVoice AI{% endblock %}
+{% block content %}
+<section class="success-card">
+  <div class="success-icon">✓</div><span class="eyebrow">SUBMISSION RECEIVED</span>
+  <h1>Thank you for speaking up.</h1>
+  <p>Your complaint has been saved in the demo system.</p>
+  <div class="ticket"><span>YOUR COMPLAINT ID</span><strong>#{{ complaint_id }}</strong><small>Keep this ID to track your complaint.</small></div>
+  <p>Suggested priority: <b class="priority {{ priority|lower }}">{{ priority }}</b></p>
+  <a class="btn primary" href="{{ url_for('track') }}">Track Complaint</a>
+</section>
+{% endblock %}

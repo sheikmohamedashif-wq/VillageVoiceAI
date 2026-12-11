@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Report | VillageVoice AI{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">MAKE YOUR VOICE HEARD</span><h1>Report a Problem</h1><p>Tell us what is happening in your village.</p></section>
+<form class="form-card" method="post" action="{{ url_for('report') }}">
+  <div class="form-grid">
+    <label>Your name<input name="name" required maxlength="80" placeholder="Enter your name"></label>
+    <label>Village / Area<input name="village" required maxlength="100" placeholder="Enter village or area"></label>
+    <label class="full">Problem category
+      <select name="category" required><option value="">Choose a category</option>{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select>
+    </label>
+    <label class="full">Describe the problem<textarea name="description" required minlength="10" maxlength="1500" rows="5" placeholder="Explain the issue and where it is happening..."></textarea></label>
+  </div>
+  <button class="btn primary" type="submit">Submit Complaint</button>
+  <p class="hint">Please do not include passwords or other private information.</p>
+</form>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Track | VillageVoice AI{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">STAY UPDATED</span><h1>Track Your Complaint</h1><p>Enter the complaint ID you received after submission.</p></section>
+<form class="form-card narrow" method="post">
+  <label>Complaint ID<input name="complaint_id" type="number" min="1" required placeholder="Example: 1"></label>
+  <button class="btn primary" type="submit">Find Complaint</button>
+</form>
+{% if complaint %}
+<section class="result-card">
+  <div class="result-top"><div><span class="eyebrow">COMPLAINT #{{ complaint.id }}</span><h2>{{ complaint.category }}</h2></div><span class="status">{{ complaint.status }}</span></div>
+  <p><b>Village / Area:</b> {{ complaint.village }}</p>
+  <p><b>Suggested priority:</b> {{ complaint.priority }}</p>
+  <p><b>Submitted:</b> {{ complaint.created_at }}</p>
+</section>
+{% elif searched %}<div class="alert error">No complaint found with that ID. Please check and try again.</div>{% endif %}
+{% endblock %}
